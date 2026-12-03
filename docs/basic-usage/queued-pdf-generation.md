@@ -8,7 +8,7 @@ Generating a PDF can be resource intensive. Use `SaveQueued` to move that work t
 ## Basic usage
 
 ```go
-id, err := pdf.From(ctx).View("pdf/invoice", invoice).
+id, err := pdf.From(ctx).View("pdf.invoice", invoice).
     SaveQueued(ctx, "invoices/42.pdf")
 ```
 
@@ -19,7 +19,7 @@ Views render before dispatch. The job carries HTML, headers, footers, options, m
 Go does not serialize function closures. Use typed jobs in a native chain for success follow-up, and a custom job's `Failed(context.Context, error) error` method for failure handling:
 
 ```go
-job, err := pdf.From(ctx).View("pdf/invoice", invoice).
+job, err := pdf.From(ctx).View("pdf.invoice", invoice).
     Disk("private").Job(ctx, "invoices/42.pdf")
 if err != nil {
     return err

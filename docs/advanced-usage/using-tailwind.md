@@ -32,7 +32,7 @@ Save an application view such as `resources/views/pdf/invoice.html`:
 Render it from a handler:
 
 ```go
-return pdf.From(r).View("pdf/invoice", map[string]any{
+return pdf.From(r).View("pdf.invoice", map[string]any{
     "Number": "1234",
     "Customer": "Grumpy Cat",
     "Description": "Development",

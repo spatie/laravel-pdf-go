@@ -2,6 +2,11 @@
 
 All notable changes will be documented here.
 
+## v0.1.1
+
+- Return independent paper size and margin options from `RenderRequest` so callers cannot mutate the builder or later queued jobs.
+- Correct nested view names throughout the examples to use Laravel Go's dotted notation.
+
 ## v0.1.0
 
 Initial Go port of Spatie's laravel-pdf.

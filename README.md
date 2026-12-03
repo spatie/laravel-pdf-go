@@ -19,7 +19,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`.
 
 ```sh
-go get github.com/spatie/laravel-pdf-go@v0.1.0
+go get github.com/spatie/laravel-pdf-go@v0.1.1
 ```
 
 Install the package explicitly in `bootstrap/app.go`:
@@ -44,7 +44,7 @@ The default Browsershot driver uses [browsershot-go](https://github.com/spatie/b
 ```go
 func DownloadInvoice(r *web.Request) *web.Response {
     return pdf.From(r).
-        View("pdf/invoice", map[string]any{"Number": 42}).
+        View("pdf.invoice", map[string]any{"Number": 42}).
         Format(pdf.A4).
         Download("invoice.pdf").
         Response(r)

@@ -6,8 +6,10 @@ weight: 1
 You can create a PDF from a view by calling `View` on the factory. Laravel owns view discovery and template rendering. Use the same view name and data you would pass to Laravel's `view.Render`.
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).Save(ctx, "invoice.pdf")
+err := pdf.From(ctx).View("pdf.invoice", invoice).Save(ctx, "invoice.pdf")
 ```
+
+View names use dots for nested directories. For example, `resources/views/pdf/invoice.html` is `pdf.invoice`, not `pdf/invoice`.
 
 To generate a PDF from HTML, use `HTML`:
 

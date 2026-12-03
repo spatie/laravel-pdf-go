@@ -40,12 +40,12 @@ func app(t testing.TB, fake *pdf.FakeDriver, changes ...func(*pdf.Config)) *lara
 	return laraveltest.New(t, laravel.Options{
 		Packages: []laravel.Package{pdf.New(changes...)},
 		Register: func(r *laravel.Registrar) error {
-			r.Views("invoices", fstest.MapFS{"body.html": {Data: []byte(`<h1>Invoice {{.Number}}</h1>{{pageBreak}}<p>{{.Customer}}</p>`)}, "footer.html": {Data: []byte(`<footer>{{.}} {{pageNumber}} / {{totalPages}}</footer>`)}})
+			r.Views("invoices", fstest.MapFS{"pdf/body.html": {Data: []byte(`<h1>Invoice {{.Number}}</h1>{{pageBreak}}<p>{{.Customer}}</p>`)}, "footer.html": {Data: []byte(`<footer>{{.}} {{pageNumber}} / {{totalPages}}</footer>`)}})
 			return nil
 		},
 		Routes: laravel.Routes{Bare: func(route *routing.Router, _ *config.Config) {
 			route.Get("/invoice", func(r *web.Request) *web.Response {
-				return pdf.From(r).View("invoices::body", map[string]any{"Number": 42, "Customer": "Alice & Bob"}).FooterView("invoices::footer", "Acme").Format(pdf.A5).Margins(11, 12, 13, 14, pdf.Millimeter).Landscape().Download("invoice-42").Headers(http.Header{"X-Invoice": {"42"}}).Response(r)
+				return pdf.From(r).View("invoices::pdf.body", map[string]any{"Number": 42, "Customer": "Alice & Bob"}).FooterView("invoices::footer", "Acme").Format(pdf.A5).Margins(11, 12, 13, 14, pdf.Millimeter).Landscape().Download("invoice-42").Headers(http.Header{"X-Invoice": {"42"}}).Response(r)
 			})
 		}},
 	}, laraveltest.FakeDisk("public"))
@@ -96,6 +96,28 @@ func TestViewsResponseStorageAndMail(t *testing.T) {
 	}
 	if _, err := pdf.From(client.Context()).View("missing", nil).Bytes(client.Context()); err == nil {
 		t.Fatal("missing view should fail")
+	}
+}
+
+func TestRenderedRequestsOwnTheirOptions(t *testing.T) {
+	fake := &pdf.FakeDriver{}
+	client := app(t, fake)
+	builder := pdf.From(client.Context()).HTML("invoice").
+		PaperSize(123, 234, pdf.Millimeter).Margins(11, 12, 13, 14, pdf.Millimeter)
+	request, err := builder.RenderRequest(client.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Options.PaperSize.Width = 999
+	request.Options.Margins.Left = 888
+	job, err := builder.Job(client.Context(), filepath.Join(t.TempDir(), "invoice.pdf"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	client.Attempt(job).AssertSucceeded()
+	got := fake.Requests()[0].Options
+	if got.PaperSize.Width != 123 || got.Margins.Left != 14 {
+		t.Fatalf("rendered request changed the builder's options: %+v %+v", got.PaperSize, got.Margins)
 	}
 }
 

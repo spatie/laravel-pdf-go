@@ -209,7 +209,7 @@ func (b *Builder) RenderRequest(ctx context.Context) (Request, error) {
 	if html == "" {
 		html = "&nbsp;"
 	}
-	return Request{html, header, footer, b.options}, nil
+	return cloneRequest(Request{html, header, footer, b.options}), nil
 }
 
 func (b *Builder) resolveDriver() (Driver, error) {

@@ -18,7 +18,7 @@ Here's a quick example:
 
 ```go
 err := pdf.From(ctx).
-    View("pdf/invoice", map[string]any{"Number": 42}).
+    View("pdf.invoice", map[string]any{"Number": 42}).
     Format(pdf.A4).
     Save(ctx, "invoice.pdf")
 ```
@@ -29,7 +29,7 @@ You can also return the PDF from a handler:
 
 ```go
 func DownloadInvoice(r *web.Request) *web.Response {
-    return pdf.From(r).View("pdf/invoice", invoice).
+    return pdf.From(r).View("pdf.invoice", invoice).
         Download("invoice.pdf").Response(r)
 }
 ```
@@ -37,7 +37,7 @@ func DownloadInvoice(r *web.Request) *web.Response {
 Or queue generation for background processing:
 
 ```go
-id, err := pdf.From(ctx).View("pdf/invoice", invoice).
+id, err := pdf.From(ctx).View("pdf.invoice", invoice).
     Disk("private").SaveQueued(ctx, "invoices/42.pdf")
 ```
 

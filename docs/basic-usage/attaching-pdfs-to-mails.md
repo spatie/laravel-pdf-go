@@ -6,7 +6,7 @@ weight: 5
 Call `Attachment` to generate a native Laravel Go mail attachment:
 
 ```go
-attachment, err := pdf.From(ctx).View("pdf/invoice", invoice).
+attachment, err := pdf.From(ctx).View("pdf.invoice", invoice).
     Name("invoice-42.pdf").Attachment(ctx)
 if err != nil {
     return err

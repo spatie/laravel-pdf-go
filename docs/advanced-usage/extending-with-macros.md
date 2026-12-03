@@ -20,7 +20,7 @@ func InvoiceStyle(b *pdf.Builder) {
 ## Using macros
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).
+err := pdf.From(ctx).View("pdf.invoice", invoice).
     Apply(InvoiceStyle).Save(ctx, "invoice.pdf")
 ```
 

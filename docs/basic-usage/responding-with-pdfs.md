@@ -7,7 +7,7 @@ You can return a PDF from a handler by calling `Response`. By default, the brows
 
 ```go
 func Show(r *web.Request) *web.Response {
-    return pdf.From(r).View("pdf/invoice", invoice).
+    return pdf.From(r).View("pdf.invoice", invoice).
         Name("invoice.pdf").Response(r)
 }
 ```

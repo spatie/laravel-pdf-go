@@ -8,7 +8,7 @@ Rendering a PDF with a Chromium-based driver is relatively expensive. When the s
 ## Caching a render
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).
+err := pdf.From(ctx).View("pdf.invoice", invoice).
     Cache(time.Hour).Save(ctx, "invoice.pdf")
 ```
 

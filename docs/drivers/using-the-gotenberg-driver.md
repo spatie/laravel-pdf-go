@@ -10,7 +10,7 @@ The Gotenberg driver uses a running [Gotenberg](https://gotenberg.dev) instance 
 Set `LARAVEL_PDF_DRIVER=gotenberg` and `GOTENBERG_URL` to your instance. Optional `GOTENBERG_USERNAME` and `GOTENBERG_PASSWORD` enable Basic authentication.
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).Format(pdf.A4).Save(ctx, "invoice.pdf")
+err := pdf.From(ctx).View("pdf.invoice", invoice).Format(pdf.A4).Save(ctx, "invoice.pdf")
 ```
 
 ## Supported options

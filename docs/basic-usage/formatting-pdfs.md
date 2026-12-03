@@ -8,8 +8,8 @@ weight: 3
 Use `HeaderView` and `FooterView` for application templates, or `HeaderHTML` and `FooterHTML` for HTML strings:
 
 ```go
-b := pdf.From(ctx).View("pdf/invoice", invoice).
-    HeaderView("pdf/header", company).
+b := pdf.From(ctx).View("pdf.invoice", invoice).
+    HeaderView("pdf.header", company).
     FooterHTML(`<div style="font-size:10px">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`).
     Margins(20, 12, 20, 12, pdf.Millimeter)
 ```
@@ -89,7 +89,7 @@ Use `Apply` for a reusable function that configures a builder. It replaces dynam
 
 ## Debugging
 
-`request, err := b.RenderRequest(ctx)` returns rendered body, header, footer and options without launching a renderer. Do not log it when it contains personal data. Use `errors.Is(err, pdf.ErrInvalid)` and `errors.Is(err, pdf.ErrUnsupported)` for input and capability failures.
+`request, err := b.RenderRequest(ctx)` returns rendered body, header, footer and options without launching a renderer. The request owns its options, so changing its paper size or margins does not change the builder or a later queued job. Do not log it when it contains personal data. Use `errors.Is(err, pdf.ErrInvalid)` and `errors.Is(err, pdf.ErrUnsupported)` for input and capability failures.
 
 ## Background color
 

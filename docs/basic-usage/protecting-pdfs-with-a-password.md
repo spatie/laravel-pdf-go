@@ -6,7 +6,7 @@ weight: 9
 Call `Encrypt` to password-protect a PDF:
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).
+err := pdf.From(ctx).View("pdf.invoice", invoice).
     Encrypt(pdf.Encryption{UserPassword: password}).
     Save(ctx, "invoice.pdf")
 ```

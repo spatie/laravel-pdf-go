@@ -25,7 +25,7 @@ pdf.New(func(c *pdf.Config) {
 Use it for one PDF:
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).
+err := pdf.From(ctx).View("pdf.invoice", invoice).
     Driver("lambda").Save(ctx, "invoice.pdf")
 ```
 

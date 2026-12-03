@@ -6,7 +6,7 @@ weight: 4
 You can save a PDF to any disk configured in your Laravel Go application:
 
 ```go
-err := pdf.From(ctx).View("pdf/invoice", invoice).
+err := pdf.From(ctx).View("pdf.invoice", invoice).
     Disk("s3").Save(ctx, "invoices/42.pdf")
 ```
 
