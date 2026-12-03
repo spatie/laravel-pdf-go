@@ -3,6 +3,8 @@ title: Formatting PDFs
 weight: 3
 ---
 
+There are various options to customize the output of your PDFs. You can change the page size, orientation, margins and much more.
+
 ## Setting a header and footer
 
 Use `HeaderView` and `FooterView` for application templates, or `HeaderHTML` and `FooterHTML` for HTML strings:
@@ -14,11 +16,21 @@ b := pdf.From(ctx).View("pdf.invoice", invoice).
     Margins(20, 12, 20, 12, pdf.Millimeter)
 ```
 
-The `pageNumber` and `totalPages` template functions produce those spans. Browser headers and footers have separate styles from the body. Give them an explicit font size and enough page margin. DOMPDF inserts header and footer blocks into the document flow, rather than repeating browser-style templates. WeasyPrint uses running elements in page margin boxes.
+The `pageNumber` and `totalPages` template functions display the current page number and total number of pages. Headers and footers need their own styles, including a font size, and enough page margin. See your driver's page for its header and footer support.
 
 ### Display images in headers and footers
 
-Use `{{inlinedImage "/absolute/path/logo.png"}}` in a view. It returns a complete image element with a data URI, not just the URI. The Go function `pdf.InlinedImage(ctx, pathOrURL, client)` accepts an optional HTTP client. Only pass trusted paths and URLs. Images are limited to 16 MiB.
+To display an image in a header or footer, use `{{inlinedImage "/absolute/path/logo.png"}}` in your view. This inlines the image so the browser can display it without a separate request.
+
+### Header and footer caveats
+
+Chromium renders headers and footers in a separate document. This applies to Chrome, Browsershot, Gotenberg and Cloudflare.
+
+Set a font size explicitly. The default is very small, so text may be nearly invisible without your own `font-size`.
+
+Headers and footers span the full page width. The main content's left and right margins do not apply to them. Add matching horizontal padding to align them with your content. Avoid `width: 100%`, which can overflow the page.
+
+Make room for the header and footer with top and bottom margins. Chromium does not enlarge these margins to fit their content.
 
 ## Page orientation
 
@@ -30,7 +42,7 @@ Call `Landscape()`, `Portrait()` or `Orientation(pdf.Landscape)`.
 b.Format(pdf.A4)
 ```
 
-Available formats are Letter, Legal, Tabloid, Ledger and A0 through A6. String values such as `pdf.Format("a4")` also work. Unknown formats return `ErrInvalid` at render time.
+Available formats are Letter, Legal, Tabloid, Ledger and A0 through A6.
 
 ## Paper size
 
@@ -46,7 +58,7 @@ A custom size takes precedence over a named format. Units are `Millimeter`, `Cen
 b.Margins(10, 12, 14, 16, pdf.Millimeter)
 ```
 
-Margins are top, right, bottom and left. Negative margins and non-finite sizes return `ErrInvalid`.
+The margins are given in top, right, bottom, left order.
 
 ## Scale
 
@@ -77,7 +89,7 @@ b.Meta(pdf.Metadata{
 })
 ```
 
-Metadata is written after rendering and before encryption for every driver. Text supports Unicode. Empty fields leave existing engine metadata untouched. `CreationDate` uses PDF date syntax. `Meta` replaces the builder's previous metadata value.
+You can set the title, author, subject, keywords, creator and creation date. `CreationDate` uses PDF date syntax.
 
 ## Conditional formatting
 
@@ -89,7 +101,7 @@ Use `Apply` for a reusable function that configures a builder. It replaces dynam
 
 ## Debugging
 
-`request, err := b.RenderRequest(ctx)` returns rendered body, header, footer and options without launching a renderer. The request owns its options, so changing its paper size or margins does not change the builder or a later queued job. Do not log it when it contains personal data. Use `errors.Is(err, pdf.ErrInvalid)` and `errors.Is(err, pdf.ErrUnsupported)` for input and capability failures.
+Use `request, err := b.RenderRequest(ctx)` to inspect the rendered HTML, header, footer and options without generating a PDF.
 
 ## Background color
 

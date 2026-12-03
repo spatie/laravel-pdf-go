@@ -14,7 +14,7 @@ type Driver interface {
 }
 ```
 
-`Request` contains rendered HTML, header, footer and serializable formatting options. Return valid PDF bytes or an error. Honor cancellation and deadlines. The identity must change whenever output-affecting driver configuration changes. Do not return credentials in identities because they are stored in queued jobs. Hash sensitive configuration instead.
+`Request` contains the rendered HTML, header, footer and formatting options. Return PDF bytes or an error. The driver's identity must change whenever configuration that affects its output changes. Do not include credentials in it.
 
 For a function-based implementation, use `pdf.DriverFunc{Name: "renderer-v1", Render: render}`. To support readiness, implement `SupportsReadiness() bool` or set `DriverFunc.Readiness` and actually evaluate the request's readiness expression.
 
@@ -32,8 +32,6 @@ Entries override bundled driver names too. Implementations must be safe for conc
 ## Using the driver
 
 Call `Driver("custom")` for a configured named driver, or `SetDriver(instance)` for one synchronous document. Queued jobs require named drivers so workers can resolve the same configuration. The package's save, disk, response, attachment, cache, metadata and encryption pipeline works with custom drivers.
-
-For additional synchronous transformations, implement `pdf.PostProcessor` with `Process(context.Context, []byte) ([]byte, error)` and `Identity() string`, then call `PostProcess(instance)`. Processing runs after metadata and before encryption. Per-document processor values are not queue-serializable. A replacement job can perform application-specific processing explicitly.
 
 ## Community drivers
 

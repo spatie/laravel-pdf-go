@@ -17,7 +17,9 @@ client := laraveltest.New(t, laravel.Options{
 
 ## Faked PDF contents
 
-The fake returns a valid blank one-page PDF. Unlike PHP's HTML-based fake, the bytes do not contain the input HTML. Metadata and encryption still run, so those features can be tested without Chrome. `pdf.BlankPDF()` is available for your own fake drivers.
+While faking, no Chrome is started and no request is made to a remote PDF service. The fake returns a tiny valid PDF with a single blank page. This lets code that writes PDF bytes, encodes them or attaches them to mail keep working in your tests.
+
+Metadata and encryption still run, so you can test those features without Chrome. `pdf.BlankPDF()` is available for your own fake drivers.
 
 ## Saved and response assertions
 

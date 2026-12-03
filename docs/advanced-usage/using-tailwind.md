@@ -32,12 +32,14 @@ Save an application view such as `resources/views/pdf/invoice.html`:
 Render it from a handler:
 
 ```go
-return pdf.From(r).View("pdf.invoice", map[string]any{
-    "Number": "1234",
-    "Customer": "Grumpy Cat",
-    "Description": "Development",
-    "Total": "EUR 450.50",
-}).Format(pdf.A4).Download("invoice-1234.pdf").Response(r)
+func DownloadInvoice(r *web.Request) *web.Response {
+    return pdf.From(r).View("pdf.invoice", map[string]any{
+        "Number": "1234",
+        "Customer": "Grumpy Cat",
+        "Description": "Development",
+        "Total": "EUR 450.50",
+    }).Format(pdf.A4).Download("invoice-1234.pdf").Response(r)
+}
 ```
 
 The renderer must be able to load the stylesheet and its fonts. Do not use a relative Vite development path that only works in a signed-in browser. For asynchronous charts, use [waiting for readiness](waiting-for-readiness.md).

@@ -12,7 +12,7 @@ func Show(r *web.Request) *web.Response {
 }
 ```
 
-To force a download, use `Download("invoice.pdf")`. To explicitly display it inline, use `Inline("invoice.pdf")`. `Name` adds the `.pdf` extension if it is missing. Names are encoded with Go's MIME formatter rather than interpolated into the response header.
+To force a download, use `Download("invoice.pdf")`. To display it inline, use `Inline("invoice.pdf")`. `Name` adds the `.pdf` extension if it is missing.
 
 You can add or override headers:
 
@@ -22,5 +22,3 @@ return pdf.From(r).HTML("<h1>Invoice</h1>").
     Headers(http.Header{"Cache-Control": {"private, no-store"}}).
     Response(r)
 ```
-
-`Response` returns Laravel's `web.Fail(err)` when generation fails. Explicit `Content-Type` and `Content-Disposition` headers take precedence over the generated defaults.

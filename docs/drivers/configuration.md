@@ -3,6 +3,8 @@ title: Configuration
 weight: 1
 ---
 
+Laravel PDF supports configuration-based customization, allowing you to set default options that apply to all PDF generation in your application.
+
 ## Configuration callbacks
 
 Go does not publish a PHP configuration file. Pass callbacks to `pdf.New`. Environment defaults are read first, and callbacks run afterward in the order supplied:
@@ -16,31 +18,31 @@ pdf.New(func(c *pdf.Config) {
 
 ## Selecting a driver
 
-The default is `browsershot`. Available names are `browsershot`, `chrome`, `cloudflare`, `gotenberg`, `weasyprint` and `dompdf`. Unknown default names stop registration with an error. Register your own name with `Config.Drivers`.
+Set `Config.Driver` to choose the PDF generation backend. Supported values are `browsershot`, `chrome`, `cloudflare`, `dompdf`, `gotenberg` and `weasyprint`. The default is `browsershot`.
 
 ## Browsershot configuration
 
-See [customizing Browsershot](customizing-browsershot.md). Browsershot Go retains a Node/Puppeteer runner. Its binary, module, include-path, temporary-directory and runner settings remain configurable. The separate Chrome driver is Go-native.
+Configure paths to Node.js, npm, Chrome and the other binaries through `Config.Browsershot`. See [customizing Browsershot](customizing-browsershot.md) for an example.
 
 ## Cloudflare configuration
 
-`Config.Cloudflare` accepts `Token`, `AccountID`, optional `Endpoint` and an injectable `*http.Client`. The endpoint override supports proxies and local integration tests. Account and token are required at render time.
+Set `Config.Cloudflare.Token` and `Config.Cloudflare.AccountID` to your Cloudflare Browser Run API credentials.
 
 ## Chrome configuration
 
-`Config.Chrome` accepts `Binary`, `NoSandbox`, `Timeout`, `UserDataDir`, `Flags map[string]any` and `Environment []string`. The overall timeout defaults to 30 seconds. Environment entries use `NAME=value` strings. Flags follow chromedp's accepted types. Do not disable the sandbox for untrusted documents.
+Use `Config.Chrome` to set a browser path, timeout, user data directory, flags or environment variables. Unlike PHP's separate startup and operation timeouts, Go uses one overall `Timeout`, which defaults to 30 seconds.
 
 ## Gotenberg configuration
 
-`Config.Gotenberg` accepts `URL`, `Username`, `Password` and an injectable HTTP client. The URL defaults to `http://localhost:3000`. The client defaults to a 60-second timeout. Non-2xx responses return `*pdf.HTTPError`, with the status but without provider bodies that might contain sensitive HTML.
+Set `Config.Gotenberg.URL` to your Gotenberg instance. It defaults to `http://localhost:3000`. Set `Username` and `Password` if your instance requires Basic authentication.
 
 ## WeasyPrint configuration
 
-`Config.WeasyPrint` accepts `Binary`, `Timeout` and `Arguments []string`. Registration defaults to a 10-second timeout. Standalone zero-value drivers use 30 seconds. Arguments are passed directly to the executable, never through a shell. Only accept arguments from trusted application configuration.
+Set `Config.WeasyPrint.Binary` to the WeasyPrint executable. It defaults to `weasyprint` on PATH. `Timeout` defaults to 10 seconds when the package is registered with Laravel.
 
 ## DOMPDF configuration
 
-`Config.DOMPDF` accepts `PHP`, `Autoload`, `RemoteEnabled`, `Chroot`, `FontDir`, `FontCache` and `Timeout`. The executable defaults to `php`. An absolute Composer autoloader path is required. Remote resources are disabled by default. The font cache defaults to the configured font directory.
+Set `Config.DOMPDF.Autoload` to your Composer autoloader's absolute path. `RemoteEnabled` allows external images and CSS, and is off by default. Use `Chroot` to restrict local file access. `FontDir` and `FontCache` select writable directories for fonts and font metrics.
 
 ## Environment variables
 
@@ -79,8 +81,14 @@ See [customizing Browsershot](customizing-browsershot.md). Browsershot Go retain
 ## Runtime driver switching
 
 ```go
-err := pdf.From(ctx).HTML("<h1>Invoice</h1>").
-    Driver("gotenberg").Save(ctx, "invoice.pdf")
+func saveInvoice(ctx context.Context) error {
+    return pdf.From(ctx).HTML("<h1>Invoice</h1>").
+        Driver("gotenberg").Save(ctx, "invoice.pdf")
+}
 ```
 
-`SetDriver(instance)` supplies a driver for one document. Register a named driver in configuration when it must also work in queued jobs. Use `Config.Defaults` for formatting, `Config.Cache` for cache replacement, `Config.Encrypter` for encryption replacement and `Config.JobFactory` for a custom queued job type. Do not register a second factory service to override the package in Laravel Go v0.1.0.
+`SetDriver(instance)` supplies a driver for one document. Register a named driver in configuration when it must also work in queued jobs.
+
+## Overriding Browsershot configuration
+
+Use `WithBrowsershot` to override defaults for an individual PDF. The callback runs after the configuration defaults are applied. See [customizing Browsershot](customizing-browsershot.md).

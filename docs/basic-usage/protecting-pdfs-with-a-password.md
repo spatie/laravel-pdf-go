@@ -6,12 +6,13 @@ weight: 9
 Call `Encrypt` to password-protect a PDF:
 
 ```go
-err := pdf.From(ctx).View("pdf.invoice", invoice).
-    Encrypt(pdf.Encryption{UserPassword: password}).
-    Save(ctx, "invoice.pdf")
+func saveProtectedInvoice(ctx context.Context, invoice any, password string) error {
+    return pdf.From(ctx).View("pdf.invoice", invoice).
+        Encrypt(pdf.Encryption{UserPassword: password}).Save(ctx, "invoice.pdf")
+}
 ```
 
-Encryption runs after metadata and post-processing, using AES-256 revision 6. The default implementation is Go-native and handles compressed object streams. It does not need qpdf.
+The package uses AES-256 encryption. No external binary is needed.
 
 ## Owner password and permissions
 
@@ -34,11 +35,13 @@ Encryption works with all drivers, including custom drivers, because it runs aft
 ## Decrypting a PDF
 
 ```go
-contents, err := os.ReadFile("invoice.pdf")
-if err != nil {
-    return err
+func decryptInvoice(ctx context.Context, password string) ([]byte, error) {
+    contents, err := os.ReadFile("invoice.pdf")
+    if err != nil {
+        return nil, err
+    }
+    return pdf.From(ctx).Decrypt(ctx, contents, password)
 }
-plain, err := pdf.From(ctx).Decrypt(ctx, contents, password)
 ```
 
 Pass bytes explicitly. Unlike PHP, Go does not guess whether a string is a path or document contents. Incorrect passwords return an error. Either a user or owner password can decrypt the document.

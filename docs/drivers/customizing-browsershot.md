@@ -27,10 +27,12 @@ Use `WithBrowsershot` with a function taking `*browsershot.Browsershot`. It rece
 ```go
 import browsershot "github.com/spatie/browsershot-go"
 
-err := pdf.From(ctx).HTML("<h1>Invoice</h1>").
-    WithBrowsershot(func(b *browsershot.Browsershot) {
-        b.SetContentURL("https://example.com").WaitUntilNetworkIdle()
-    }).Save(ctx, "invoice.pdf")
+func saveInvoice(ctx context.Context) error {
+    return pdf.From(ctx).HTML("<h1>Invoice</h1>").
+        WithBrowsershot(func(b *browsershot.Browsershot) {
+            b.SetContentURL("https://example.com").WaitUntilNetworkIdle()
+        }).Save(ctx, "invoice.pdf")
+}
 ```
 
 Callbacks cannot be serialized. They are rejected by queued generation. For caching, supply an explicit key that changes when the callback's behavior changes. See [caching PDFs](../advanced-usage/caching-pdfs.md).
@@ -39,10 +41,10 @@ Callbacks cannot be serialized. They are rejected by queued generation. For cach
 
 ## Advanced Browsershot configuration
 
-Use Browsershot's `SetOption` for raw Puppeteer options, `SetRemoteInstance` or `SetWSEndpoint` for a remote browser, and `WithRunner` for a different execution service. Remote connection failures can fall back to local Chrome unless you enable `ThrowOnRemoteConnectionError`.
+You can also use `WithBrowsershot` to allow trusted local assets or change Chrome options. Only enable `AllowLocalFileAccess` for HTML you trust.
 
-Set `Config.Browsershot.Customize` for a global callback. When caching or queuing, also set `Config.Browsershot.ConfigurationKey` to a stable value that changes with every output-affecting change to the callback. Without that key, cached and queued generation return an error. Workers must configure the same callback and key as producers. Creating a new document always creates a new Browsershot instance, so mutable builder state is not shared between requests.
+To apply these settings to all PDFs, set `Config.Browsershot.Customize`. For caching or queuing, also set `ConfigurationKey` to a value that changes when the callback's output changes. Configure the same callback and key on your workers.
 
 ## Testing your Browsershot configuration
 
-Use a custom Browsershot runner to inspect its exported `Command` and return a result without starting Chrome. For full output checks, run with Node, Puppeteer and a real Chrome executable. This package's engine suite checks the generated PDF with Poppler rather than only asserting that PDF bytes were returned.
+Use a custom Browsershot runner to inspect the exported `Command` without starting Chrome. See [testing PDFs](../basic-usage/testing-pdfs.md) for testing document input with a fake driver.

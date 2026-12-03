@@ -4,7 +4,7 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/spatie/laravel-pdf-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/laravel-pdf-go/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/spatie/laravel-pdf-go.svg)](https://pkg.go.dev/github.com/spatie/laravel-pdf-go)
 
-Create PDFs from HTML and Laravel Go views. Choose Browsershot, Chrome, Gotenberg, Cloudflare, WeasyPrint or DOMPDF, then save the result, return it from a handler or attach it to mail.
+This package provides a simple way to create PDFs in Laravel Go apps. It uses a driver-based architecture, so you can choose between Browsershot, Chrome, Gotenberg, Cloudflare, WeasyPrint and DOMPDF.
 
 ## Support us
 
@@ -53,9 +53,7 @@ func DownloadInvoice(r *web.Request) *web.Response {
 
 Import `go.laravel.com/web` for the handler. From a job or listener, pass its `context.Context` instead of `r`. For HTML, use `pdf.From(ctx).HTML("<h1>Invoice</h1>").Save(ctx, "invoice.pdf")`.
 
-Drivers, defaults, cache, encrypter and the queued job type are replaceable through `pdf.New(func(cfg *pdf.Config) { ... })`. Callbacks run after environment defaults. Builders are mutable and belong to one document. Factories belong to one application.
-
-See the [documentation](https://spatie.be/docs/laravel-pdf-go/v1/introduction) or browse it [in this repository](docs/introduction.md). PHP-specific APIs use ordinary Go functions, typed queue jobs and explicit storage configuration. The [queued generation](docs/basic-usage/queued-pdf-generation.md) and [Lambda](docs/drivers/generating-pdfs-on-aws-lambda.md) pages explain those differences.
+See the [documentation](https://spatie.be/docs/laravel-pdf-go/v1/introduction) or browse it [in this repository](docs/introduction.md).
 
 ## Testing
 

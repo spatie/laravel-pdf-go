@@ -7,7 +7,7 @@ This package requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`. E
 
 ## DOMPDF driver
 
-Install PHP with the extensions required by `dompdf/dompdf`, then run `composer require dompdf/dompdf` in your application. Set `LARAVEL_PDF_DOMPDF_AUTOLOAD` to its absolute `vendor/autoload.php` path. No Go-native DOMPDF engine is implied.
+Install PHP with the extensions required by `dompdf/dompdf`, then run `composer require dompdf/dompdf` in your application. Set `LARAVEL_PDF_DOMPDF_AUTOLOAD` to its absolute `vendor/autoload.php` path.
 
 ## Browsershot driver (default)
 

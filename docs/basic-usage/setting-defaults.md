@@ -15,6 +15,4 @@ pdf.New(func(c *pdf.Config) {
 })
 ```
 
-The factory calls this function on each new builder. A document can then override any setting. Configuration belongs to one application instead of PHP's static default builder. Keep the function safe for concurrent calls and do not retain its builder.
-
-Builders are mutable and must not be shared between goroutines. Create a fresh one with `pdf.From(ctx).Builder()`, `HTML` or `View` for each document. A factory is safe for concurrent use when its configured adapters and hooks are.
+These defaults are applied to every new PDF. You can still override them when creating an individual document.

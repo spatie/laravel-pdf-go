@@ -39,8 +39,11 @@ func DownloadInvoice(r *web.Request) *web.Response {
 Or queue generation for background processing:
 
 ```go
-id, err := pdf.From(ctx).View("pdf.invoice", invoice).
-    Disk("private").SaveQueued(ctx, "invoices/42.pdf")
+func queueInvoice(ctx context.Context, invoice any) error {
+    _, err := pdf.From(ctx).View("pdf.invoice", invoice).
+        Disk("private").SaveQueued(ctx, "invoices/42.pdf")
+    return err
+}
 ```
 
-Drivers, defaults, cache, encryption and job construction are customizable. There are no package-owned database models or profile classes. Go uses explicit application registration rather than PHP facades or auto-discovery. See [installation and setup](installation-setup.md) and [testing PDFs](basic-usage/testing-pdfs.md).
+See [installation and setup](installation-setup.md) to get started, or [testing PDFs](basic-usage/testing-pdfs.md) to learn how to test PDF generation without starting a browser.

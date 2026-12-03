@@ -8,15 +8,17 @@ Rendering a PDF with a Chromium-based driver is relatively expensive. When the s
 ## Caching a render
 
 ```go
-err := pdf.From(ctx).View("pdf.invoice", invoice).
-    Cache(time.Hour).Save(ctx, "invoice.pdf")
+func saveInvoice(ctx context.Context, invoice any) error {
+    return pdf.From(ctx).View("pdf.invoice", invoice).
+        Cache(time.Hour).Save(ctx, "invoice.pdf")
+}
 ```
 
 Caching applies to synchronous output, including `Save`, `Bytes`, `Base64`, `Response` and `Attachment`. It stores the final result after metadata, custom processing and encryption.
 
 ## Setting a lifetime
 
-Go accepts `time.Duration`, such as `time.Hour` or `24*time.Hour`. To expire at a specific moment, calculate a duration using your application's clock. Registration defaults to one day. `Cache(0)` uses Laravel Go's zero-lifetime behavior, which does not retain the generated result. Negative lifetimes return `ErrInvalid`.
+Pass a `time.Duration`, such as `time.Hour` or `24*time.Hour`. The default lifetime is one day. `Cache(0)` does not retain the generated result.
 
 Unlike PHP's nullable TTL, Laravel Go v0.1.0 has no forever-cache helper. Supply a custom `Cache` implementation if you need non-expiring entries.
 
@@ -26,9 +28,9 @@ Set `LARAVEL_PDF_CACHE_AUTOMATIC=true` or configure `AutomaticCache`. `DontCache
 
 ## How the cache key is determined
 
-The key hashes rendered HTML, header, footer, options, metadata, encryption settings and the identities of the driver, encrypter and post-processors. Input changes get different entries. Passwords are part of the hash input, not plaintext cache keys.
+The key is based on your rendered HTML, header, footer, formatting options and renderer configuration. When these change, the package generates a new PDF.
 
-Pass an additional key with `Cache(time.Hour, "invoice-42")`. In Go this is an extra namespace component, not a replacement for the input fingerprint. It cannot accidentally make different rendered input share one entry.
+Pass an additional key with `Cache(time.Hour, "invoice-42")`. Unlike PHP, Go combines this with the generated key rather than replacing it.
 
 ## Configuring the cache
 
@@ -62,4 +64,4 @@ Per-document Browsershot customization cannot be fingerprinted. Caching such a d
 
 ## Caching and queued generation
 
-Like PHP, queued PDF generation bypasses caching. Its job contains a snapshot of rendered input and uses the worker's configured named driver and encrypter.
+Queued PDF generation bypasses caching.

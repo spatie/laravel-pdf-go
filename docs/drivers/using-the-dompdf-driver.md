@@ -3,7 +3,9 @@ title: Using the DOMPDF driver
 weight: 4
 ---
 
-DOMPDF generates simpler documents with CSS 2.1 and some CSS 3 support. The Go driver embeds a small PHP bridge, not a replacement implementation of DOMPDF.
+The DOMPDF driver uses [dompdf/dompdf](https://github.com/dompdf/dompdf) through a small PHP bridge. It does not require Node.js, Chrome, Docker or an external service, but does require PHP.
+
+DOMPDF is a good choice for simple PDFs. It supports CSS 2.1 and some CSS 3 properties, but not flexbox or grid. Use tables or floats for layout. For full browser CSS support, use Browsershot or Cloudflare instead.
 
 ## Getting started
 

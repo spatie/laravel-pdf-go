@@ -3,7 +3,7 @@ title: Using the Chrome driver
 weight: 5
 ---
 
-The Chrome driver talks directly to Chrome or Chromium with chromedp. It needs no PHP or Node.js runtime.
+The Chrome driver uses [chromedp](https://github.com/chromedp/chromedp) to generate PDFs directly from Go. It is a good fit when you want a Chromium-based driver without Node.js or Puppeteer.
 
 ## Getting started
 
@@ -31,4 +31,4 @@ Call `Driver("chrome")` on the builder. Use Browsershot when you need its remote
 
 ## Limitations
 
-Browser headers and footers need their own inline styles and page margins. Use absolute asset URLs or data URIs. Chrome rounds dimensions to device pixels, so point dimensions may differ slightly from a requested metric size. For untrusted content, isolate the browser and restrict its network and filesystem access. `NoSandbox` is only appropriate inside a separately secured environment.
+The driver requires a local Chrome or Chromium executable. It does not download a browser for you. If you need remote browsers or deeper Puppeteer customization, use Browsershot instead. Only disable the browser sandbox inside a separately secured environment.

@@ -3,19 +3,21 @@ title: Using the Cloudflare driver
 weight: 3
 ---
 
-The Cloudflare driver generates PDFs with Cloudflare's hosted browser. No browser or Node.js installation is needed on your application server.
+The Cloudflare driver uses [Cloudflare's Browser Run API](https://developers.cloudflare.com/browser-run/) to generate PDFs. Unlike Browsershot, it does not require Node.js or Chrome on your server. It makes an HTTP call to Cloudflare, which renders your HTML and returns a PDF.
 
 ## Getting started
 
-Set `LARAVEL_PDF_DRIVER=cloudflare`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, then use the builder normally:
+Create a Cloudflare account and an account API token with Browser Run read and edit permissions. Set `LARAVEL_PDF_DRIVER=cloudflare`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in your environment. Your existing PDF code will now use Cloudflare:
 
 ```go
-err := pdf.From(ctx).HTML("<h1>Invoice</h1>").Format(pdf.A4).Save(ctx, "invoice.pdf")
+func saveInvoice(ctx context.Context) error {
+    return pdf.From(ctx).HTML("<h1>Invoice</h1>").Format(pdf.A4).Save(ctx, "invoice.pdf")
+}
 ```
 
 ## Supported options
 
-The driver sends paper format, custom size, margins, orientation, scale, ranges, tags, outline and header/footer templates. Custom dimensions are injected as `@page` CSS with `preferCSSPageSize` because the API does not accept Puppeteer's width and height options directly. Metadata and encryption run locally afterward.
+The driver supports paper format, custom size, margins, orientation, scale, page ranges, tagged PDFs, document outlines and header/footer templates. Metadata and encryption are also supported.
 
 ## Using Cloudflare for specific PDFs only
 
@@ -23,7 +25,7 @@ Call `Driver("cloudflare")` before output. Its configuration is still read from 
 
 ## Limits
 
-Cloudflare account quotas, request timeouts and plan limits apply. HTTP responses larger than 64 MiB are rejected by the bundled HTTP drivers. Supply a custom driver for a different transfer strategy.
+Cloudflare account quotas and plan limits apply. Check the [Browser Run limits](https://developers.cloudflare.com/browser-run/limits/) for current details.
 
 ## Limitations
 
