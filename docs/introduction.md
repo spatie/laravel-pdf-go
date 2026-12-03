@@ -17,13 +17,15 @@ The browser drivers support modern CSS features like grid and flexbox, including
 Here's a quick example:
 
 ```go
-err := pdf.From(ctx).
-    View("pdf.invoice", map[string]any{"Number": 42}).
-    Format(pdf.A4).
-    Save(ctx, "invoice.pdf")
+func saveInvoice(ctx context.Context) error {
+    return pdf.From(ctx).
+        View("pdf.invoice", map[string]any{"Number": 42}).
+        Format(pdf.A4).
+        Save(ctx, "invoice.pdf")
+}
 ```
 
-This renders the application's view with the given data and saves it as a PDF. Import the package as `pdf "github.com/spatie/laravel-pdf-go"` in the examples throughout these docs. Handle returned errors in your application.
+This renders the application's view with the given data and saves it as a PDF. Import `context` and `pdf "github.com/spatie/laravel-pdf-go"`. Return errors to the caller rather than logging and exiting inside application code.
 
 You can also return the PDF from a handler:
 
