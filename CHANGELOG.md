@@ -2,6 +2,10 @@
 
 All notable changes will be documented here.
 
+## v0.1.2
+
+- Require Laravel Go v0.2.0 and use its lazy named-cache selector.
+
 ## v0.1.1
 
 - Return independent paper size and margin options from `RenderRequest` so callers cannot mutate the builder or later queued jobs.

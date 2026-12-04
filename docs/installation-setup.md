@@ -6,7 +6,7 @@ weight: 4
 Install the package with Go:
 
 ```sh
-go get github.com/spatie/laravel-pdf-go@v0.1.1
+go get github.com/spatie/laravel-pdf-go@v0.1.2
 ```
 
 Add it to your application's `bootstrap/app.go` options:
