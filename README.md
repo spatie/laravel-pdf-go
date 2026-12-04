@@ -16,7 +16,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 
 ## Installation
 
-Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`.
+Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.2.0`.
 
 ```sh
 go get github.com/spatie/laravel-pdf-go@v0.1.1
