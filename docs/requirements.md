@@ -3,7 +3,7 @@ title: Requirements
 weight: 3
 ---
 
-This package requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`. Each driver has its own runtime requirements. Metadata and AES-256 encryption run in Go and do not need qpdf.
+This package requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.2.0`. Each driver has its own runtime requirements. Metadata and AES-256 encryption run in Go and do not need qpdf.
 
 ## DOMPDF driver
 

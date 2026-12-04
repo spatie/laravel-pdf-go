@@ -149,7 +149,7 @@ func (c LaravelCache) Remember(ctx context.Context, key string, ttl time.Duratio
 	if c.Store == "" {
 		return cache.Remember(ctx, key, ttl, generate)
 	}
-	return cache.Named(ctx, c.Store).Remember(ctx, key, ttl, generate)
+	return cache.Use(c.Store).Remember(ctx, key, ttl, generate)
 }
 
 func identity(name string, settings any) string {
