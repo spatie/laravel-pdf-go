@@ -7,7 +7,7 @@ require (
 	github.com/chromedp/chromedp v0.24.8
 	github.com/pdfcpu/pdfcpu v0.16.4
 	github.com/spatie/browsershot-go v0.1.0
-	go.laravel.com v0.4.0
+	go.laravel.com v0.5.0
 )
 
 require (
